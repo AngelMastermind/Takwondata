@@ -1,0 +1,85 @@
+// MultipleFiles/crear_evento.html
+{% extends 'base.html' %}
+{% block title %}Crear Evento{% endblock %}
+{% block page_header %}Crear Evento{% endblock %} {# Añadido para el topbar #}
+
+{% block content %}
+    <div class="form-container">
+        <h1>Crear Nuevo Evento</h1>
+        {# Se añade enctype="multipart/form-data" para permitir la subida de archivos #}
+        <form method="POST" action="" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.titulo.label }}
+                {{ form.titulo(class="form-control") }}
+                {% if form.titulo.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.titulo.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.descripcion.label }}
+                {{ form.descripcion(class="form-control", rows="5") }}
+                {% if form.descripcion.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.descripcion.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.fecha_inicio.label }}
+                {# Se especifica type="datetime-local" para el input HTML #}
+                {{ form.fecha_inicio(class="form-control", type="datetime-local") }}
+                {% if form.fecha_inicio.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.fecha_inicio.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.fecha_fin.label }}
+                {# Se especifica type="datetime-local" para el input HTML #}
+                {{ form.fecha_fin(class="form-control", type="datetime-local") }}
+                {% if form.fecha_fin.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.fecha_fin.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.ubicacion.label }}
+                {{ form.ubicacion(class="form-control") }}
+                {% if form.ubicacion.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.ubicacion.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.imagen.label }}
+                {# Se usa una clase diferente para estilizar el input file #}
+                {{ form.imagen(class="form-control-file") }}
+                {% if form.imagen.errors %}
+                    <div class="invalid-feedback">
+                        {% for error in form.imagen.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary">Crear Evento</button>
+            <a href="{{ url_for('eventos') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}
